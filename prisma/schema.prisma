@@ -5,7 +5,7 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
@@ -15,10 +15,10 @@ datasource db {
 }
 
 model Customer {
-  id        Int      @id @default(autoincrement())
-  fullname  String
-  email     String   @unique
-  phone     String?  // Marked as optional (?)
-  city      String?  // Marked as optional (?)
-  joinedAt  DateTime @default(now()) // Automatically set to creation time
+  id       Int      @id @default(autoincrement())
+  fullname String
+  email    String   @unique
+  phone    String? // Marked as optional (?)
+  city     String? // Marked as optional (?)
+  joinedAt DateTime @default(now()) // Automatically set to creation time
 }

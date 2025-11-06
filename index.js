@@ -43,11 +43,12 @@ app.post("/import/customers", upload.single("file"), async (req, res) => {
         const customer = await prisma.customer.create({
           data: {
             fullname: row.fullname,
-            email: row.email,
-            phone: row.phone,
+            email: row.email || null,
+            phone: String(row.phone) || null,
             city: row.city,
           },
         });
+        console.log(customer);
         imported.push(customer);
       } catch (error) {
         errors.push({ row, error: error.message });
